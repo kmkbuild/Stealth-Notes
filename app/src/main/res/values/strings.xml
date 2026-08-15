@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Notes</string>
+    <string name="app_description">A simple and elegant note-taking application</string>
+    
+    <!-- Notes -->
+    <string name="all_notes">All Notes</string>
+    <string name="new_note">New Note</string>
+    <string name="edit_note">Edit Note</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_content_hint">Start writing...</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="search_notes">Search notes...</string>
+    <string name="no_notes">No notes yet. Tap + to create one.</string>
+    
+    <!-- Setup -->
+    <string name="secure_your_vault">Secure Your Vault</string>
+    <string name="enter_code_description">Enter a code to access hidden features. This will look like a regular note entry.</string>
+    <string name="continue_text">Continue</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="re_enter_code">Re-enter your code to confirm.</string>
+    <string name="passwords_dont_match">Codes don\'t match. Try again.</string>
+    <string name="set_password">Set Password</string>
+    
+    <!-- Recovery -->
+    <string name="recovery_question">Recovery Question</string>
+    <string name="recovery_subtitle">Secure your vault. Choose a question only you know the answer to.</string>
+    <string name="select_question">SELECT A QUESTION</string>
+    <string name="choose_from_list">Choose from list...</string>
+    <string name="your_answer">YOUR ANSWER</string>
+    <string name="type_your_answer">Type your answer...</string>
+    <string name="answer_info">Answers are case-sensitive and stored with cryptographic hashing. Do not forget your exact formatting.</string>
+    <string name="save_and_proceed">SAVE AND PROCEED</string>
+    <string name="return_to_login">Return to Login</string>
+    
+    <!-- Recovery Questions List -->
+    <string name="q_pet">What was your first pet\'s name?</string>
+    <string name="q_city">What city were you born in?</string>
+    <string name="q_maiden">What is your mother\'s maiden name?</string>
+    <string name="q_school">What was the name of your first school?</string>
+    <string name="q_movie">What is your favorite movie?</string>
+    
+    <!-- App Selection -->
+    <string name="select_apps_to_hide">Select Apps to Hide</string>
+    <string name="search_apps">Search apps...</string>
+    <string name="app_selection_desc">Select the applications you wish to secure within the vault. Notifications and app presence will be hidden from the main system.</string>
+    <string name="application">APPLICATION</string>
+    <string name="status">STATUS</string>
+    <string name="confirm_selection">Confirm Selection</string>
+    
+    <!-- Vault -->
+    <string name="hidden_vault">HIDDEN VAULT</string>
+    <string name="secure_environment">Secure Environment</string>
+    <string name="vault_description">Your private applications and locked notes are available while the vault is active.</string>
+    <string name="locked_notes">Locked Notes</string>
+    <string name="add_application">Add Application</string>
+    
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="manage_preferences">Manage your preferences.</string>
+    <string name="security">SECURITY</string>
+    <string name="change_password">Change Password</string>
+    <string name="biometric_unlock">Biometric Unlock</string>
+    <string name="biometric_subtitle">Use fingerprint or FaceID</string>
+    <string name="auto_lock_vault">Auto-Lock Vault</string>
+    <string name="lock_notes_app">Lock Notes App</string>
+    <string name="lock_notes_subtitle">Require password on app launch</string>
+    <string name="vault_management">VAULT MANAGEMENT</string>
+    <string name="hidden_apps">Hidden Apps</string>
+    <string name="hidden_apps_subtitle">Manage apps hidden in the vault</string>
+    <string name="cloud_backup">Cloud Backup</string>
+    <string name="danger_zone">DANGER ZONE</string>
+    <string name="reset_vault">Reset Vault</string>
+    <string name="reset_vault_subtitle">Remove all hidden apps and vault data</string>
+    <string name="delete_all_hidden_apps">Delete All Hidden Apps</string>
+    <string name="delete_hidden_apps_subtitle">Remove all apps from the vault</string>
+    <string name="factory_reset">Factory Reset</string>
+    <string name="factory_reset_subtitle">Delete all data and reset to defaults</string>
+    <string name="coming_soon">Coming in next update</string>
+    
+    <!-- General -->
+    <string name="enter_password">Enter Password</string>
+    <string name="enter_your_pin">Enter your PIN to continue</string>
+    <string name="wrong_password">Wrong password. Try again.</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">Notes sync service for background data management.</string>
+    
+    <!-- Auto-lock options -->
+    <string name="immediately">Immediately</string>
+    <string name="thirty_seconds">30 seconds</string>
+    <string name="one_minute">1 minute</string>
+    <string name="two_minutes">2 minutes</string>
+    <string name="five_minutes">5 minutes</string>
+    <string name="ten_minutes">10 minutes</string>
+</resources>
