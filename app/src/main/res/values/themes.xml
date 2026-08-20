@@ -7,4 +7,27 @@
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">#FFF8F6F3</item>
     </style>
+
+    <!--
+        Launch theme applied to MainActivity in AndroidManifest.
+        Android renders this theme's windowBackground as the very first
+        frame — before any Compose code runs. By matching it to the
+        splash screen's warm yellow top color (#FFF7E6), there is zero
+        black or blank flash during app startup.
+
+        MainActivity calls setTheme(R.style.Theme_StealthNotes) at the
+        top of onCreate() to switch back before setContent() renders.
+    -->
+    <!--
+        Launch theme using the official core-splashscreen library.
+        This forces Android 12+ (API 31+) to use our yellow color (#FFF7E6)
+        instead of defaulting to the system dark/light theme background.
+        We also hide the OS-provided icon by using a transparent drawable,
+        so that our custom Compose SplashScreen can smoothly animate it in.
+    -->
+    <style name="Theme.StealthNotes.Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#E4CD9B</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_os_icon_exact</item>
+        <item name="postSplashScreenTheme">@style/Theme.StealthNotes</item>
+    </style>
 </resources>

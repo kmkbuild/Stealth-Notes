@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Solid yellow background used as the launch window background.
+    Shown by Android for the very first frame before Compose renders,
+    ensuring no black or blank flash is ever visible to the user.
+    Color matches the SplashScreen warm yellow palette: #FFD45A
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFF7E6" />
+</shape>

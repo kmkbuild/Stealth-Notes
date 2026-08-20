@@ -40,24 +40,13 @@ import com.stealthnotes.ui.screens.documents.PdfViewerScreen
 @Composable
 fun StealthNotesNavGraph(
     navController: NavHostController,
-    startDestination: String = Screen.Splash.route,
+    startDestination: String = Screen.NotesHome.route,
     isWatchdog: Boolean = false
 ) {
     NavHost(
         navController = navController,
         startDestination = startDestination
     ) {
-        // ── Splash Screen ─────────────────────────────────────────────────
-        composable(route = Screen.Splash.route) {
-            com.stealthnotes.ui.screens.main.SplashScreen(
-                onSplashComplete = {
-                    navController.navigate(Screen.NotesHome.route) {
-                        popUpTo(Screen.Splash.route) { inclusive = true }
-                    }
-                }
-            )
-        }
-
         // ── Notes Home ────────────────────────────────────────────────────
         composable(route = Screen.NotesHome.route) {
             NotesHomeScreen(

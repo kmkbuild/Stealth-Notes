@@ -13,6 +13,7 @@ import androidx.core.view.WindowCompat
 import androidx.navigation.compose.rememberNavController
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.stealthnotes.ui.navigation.StealthNotesNavGraph
 import com.stealthnotes.ui.screens.share.ShareReceiverScreen
 import com.stealthnotes.ui.theme.StealthNotesTheme
@@ -21,6 +22,9 @@ import com.stealthnotes.ui.screens.vault.hasUsageStatsPermission
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.layout.onGloballyPositioned
+
 class MainActivity : FragmentActivity() {
 
     private var sharedUris by mutableStateOf<List<Uri>>(emptyList())
@@ -29,6 +33,9 @@ class MainActivity : FragmentActivity() {
     private var lockedPackage by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
+        var keepSplashScreen = true
+        splashScreen.setKeepOnScreenCondition { keepSplashScreen }
         super.onCreate(savedInstanceState)
         
         // Start background app lock engine if enabled
@@ -46,15 +53,26 @@ class MainActivity : FragmentActivity() {
         handleIntent(intent)
 
         setContent {
-            val themeSetting by StealthNotesApp.appPreferences.themeFlow.collectAsStateWithLifecycle(initialValue = 0)
-            val textSizeSetting by StealthNotesApp.appPreferences.textSizeFlow.collectAsStateWithLifecycle(initialValue = 1)
+            val themeSetting by StealthNotesApp.appPreferences.themeFlow.collectAsStateWithLifecycle(initialValue = null)
+            val textSizeSetting by StealthNotesApp.appPreferences.textSizeFlow.collectAsStateWithLifecycle(initialValue = null)
+            
+            var isComposeReady by androidx.compose.runtime.remember { mutableStateOf(false) }
+            
+            // Frame-synchronized OS Splash Screen teardown.
+            // We tell the OS to keep the splash screen until Compose is fully ready.
+            keepSplashScreen = !isComposeReady
+
+            if (themeSetting == null || textSizeSetting == null) {
+                return@setContent
+            }
+
             val isDark = when (themeSetting) {
                 1 -> false
                 2 -> true
                 else -> isSystemInDarkTheme()
             }
             
-            StealthNotesTheme(darkTheme = isDark, textSizeSetting = textSizeSetting) {
+            StealthNotesTheme(darkTheme = isDark, textSizeSetting = textSizeSetting!!) {
                 val navController = rememberNavController()
                 
                 androidx.compose.runtime.LaunchedEffect(appLockTriggered, isWatchdogTriggered) {
@@ -70,14 +88,20 @@ class MainActivity : FragmentActivity() {
                 } else if (isWatchdogTriggered) {
                     com.stealthnotes.ui.navigation.Screen.SettingsPinGate.route 
                 } else {
-                    com.stealthnotes.ui.navigation.Screen.Splash.route
+                    com.stealthnotes.ui.navigation.Screen.NotesHome.route
                 }
                 
-                StealthNotesNavGraph(
-                    navController = navController, 
-                    startDestination = startDest,
-                    isWatchdog = isWatchdogTriggered
-                )
+                androidx.compose.foundation.layout.Box(
+                    modifier = androidx.compose.ui.Modifier
+                        .fillMaxSize()
+                        .onGloballyPositioned { isComposeReady = true }
+                ) {
+                    StealthNotesNavGraph(
+                        navController = navController, 
+                        startDestination = startDest,
+                        isWatchdog = isWatchdogTriggered
+                    )
+                }
                 
                 if (sharedUris.isNotEmpty()) {
                     ShareReceiverScreen(
