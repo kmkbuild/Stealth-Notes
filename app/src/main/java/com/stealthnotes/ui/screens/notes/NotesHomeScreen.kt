@@ -30,7 +30,8 @@ fun NotesHomeScreen(
     onNewNote: () -> Unit,
     onEditNote: (Long) -> Unit,
     onSetupPassword: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onAppReady: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -38,6 +39,12 @@ fun NotesHomeScreen(
     var pinInput by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf<String?>(null) }
     var noteToDelete by remember { mutableStateOf<Long?>(null) }
+
+    LaunchedEffect(uiState.isLoading) {
+        if (!uiState.isLoading) {
+            onAppReady()
+        }
+    }
 
     if (uiState.isLocked && uiState.isNotesLockEnabled) {
         Column(

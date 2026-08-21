@@ -23,7 +23,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.layout.onGloballyPositioned
 
 class MainActivity : FragmentActivity() {
 
@@ -92,14 +91,13 @@ class MainActivity : FragmentActivity() {
                 }
                 
                 androidx.compose.foundation.layout.Box(
-                    modifier = androidx.compose.ui.Modifier
-                        .fillMaxSize()
-                        .onGloballyPositioned { isComposeReady = true }
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize()
                 ) {
                     StealthNotesNavGraph(
                         navController = navController, 
                         startDestination = startDest,
-                        isWatchdog = isWatchdogTriggered
+                        isWatchdog = isWatchdogTriggered,
+                        onAppReady = { isComposeReady = true }
                     )
                 }
                 

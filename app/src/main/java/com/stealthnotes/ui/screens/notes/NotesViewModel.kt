@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 data class NotesUiState(
+    val isLoading: Boolean = true,
     val notes: List<NoteEntity> = emptyList(),
     val searchQuery: String = "",
     val isSearchActive: Boolean = false,
@@ -90,6 +91,7 @@ class NotesViewModel(
         }
 
         NotesUiState(
+            isLoading = false,
             notes = sortedNotes,
             searchQuery = query,
             isSearchActive = isSearchActive,

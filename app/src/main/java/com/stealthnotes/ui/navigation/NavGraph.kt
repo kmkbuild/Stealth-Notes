@@ -41,7 +41,8 @@ import com.stealthnotes.ui.screens.documents.PdfViewerScreen
 fun StealthNotesNavGraph(
     navController: NavHostController,
     startDestination: String = Screen.NotesHome.route,
-    isWatchdog: Boolean = false
+    isWatchdog: Boolean = false,
+    onAppReady: () -> Unit = {}
 ) {
     NavHost(
         navController = navController,
@@ -53,7 +54,8 @@ fun StealthNotesNavGraph(
                 onNewNote = { navController.navigate(Screen.NoteEditor.createRoute()) },
                 onEditNote = { id -> navController.navigate(Screen.NoteEditor.createRoute(id)) },
                 onSetupPassword = { navController.navigate(Screen.PermissionSetup.route) },
-                onOpenSettings = { navController.navigate(Screen.NotesSettings.route) }
+                onOpenSettings = { navController.navigate(Screen.NotesSettings.route) },
+                onAppReady = onAppReady
             )
         }
 
@@ -223,6 +225,7 @@ fun StealthNotesNavGraph(
         // ── Settings PIN Gate (requires PIN if vault is set up) ───────────
         composable(route = Screen.SettingsPinGate.route) {
             val context = androidx.compose.ui.platform.LocalContext.current
+            LaunchedEffect(Unit) { onAppReady() }
             SettingsPinGateScreen(
                 onUnlocked = {
                     if (isWatchdog) {
@@ -255,6 +258,8 @@ fun StealthNotesNavGraph(
         ) { backStackEntry ->
             val packageName = backStackEntry.arguments?.getString("packageName") ?: ""
             val isWatchdogParam = backStackEntry.arguments?.getBoolean("isWatchdog") ?: false
+            
+            LaunchedEffect(Unit) { onAppReady() }
             
             AppLockPinGateScreen(
                 packageName = packageName,
