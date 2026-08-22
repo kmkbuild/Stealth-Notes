@@ -96,14 +96,8 @@ fun VaultScreen(
                 title = { 
                     when {
                         selectionMode -> Text("${selectedNoteIds.size} selected", style = MaterialTheme.typography.titleMedium, color = textPrimary)
-                        currentView == VaultView.Dashboard -> Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                            modifier = Modifier.fillMaxWidth().padding(end = 48.dp)
-                        ) {
-                            Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("HIDDEN VAULT", style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp, fontWeight = FontWeight.Bold, color = textPrimary)
+                        currentView == VaultView.Dashboard -> {
+                            // Intentionally empty: removed text and lock icon for a cleaner aesthetic
                         }
                         else -> Text(if (currentView == VaultView.HiddenApps) "Hidden Apps" else "Locked Notes")
                     }
@@ -151,7 +145,13 @@ fun VaultScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = vaultBackground)
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = if (currentView == VaultView.Dashboard && !selectionMode) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        vaultBackground
+                    }
+                )
             )
         },
         containerColor = vaultBackground
