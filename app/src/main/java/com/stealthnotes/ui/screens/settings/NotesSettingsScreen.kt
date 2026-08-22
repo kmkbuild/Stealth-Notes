@@ -136,20 +136,11 @@ fun NotesSettingsScreen(
                     })
                 }
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Customize your note-taking experience",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
 
             // ══════════════════════════════════════════════════════
             // SECTION 1 — PREFERENCES
             // ══════════════════════════════════════════════════════
-            SectionHeader(
-                title = "Preferences",
-                subtitle = "Theme, text size, and organization"
-            )
+            SectionHeader(title = "Preferences")
 
             SettingsCard {
                 // App Theme
@@ -193,10 +184,7 @@ fun NotesSettingsScreen(
             // ══════════════════════════════════════════════════════
             // SECTION 2 — APPEARANCE
             // ══════════════════════════════════════════════════════
-            SectionHeader(
-                title = "Appearance",
-                subtitle = "Control how notes are displayed"
-            )
+            SectionHeader(title = "Appearance")
 
             SettingsCard {
                 // Note Preview Length
@@ -234,10 +222,7 @@ fun NotesSettingsScreen(
             // ══════════════════════════════════════════════════════
             // SECTION 3 — PRIVACY & LEGAL
             // ══════════════════════════════════════════════════════
-            SectionHeader(
-                title = "Privacy & Legal",
-                subtitle = "Transparency and information"
-            )
+            SectionHeader(title = "Privacy & Legal")
 
             SettingsCard {
                 SettingsRowNav(
@@ -256,10 +241,7 @@ fun NotesSettingsScreen(
             // ══════════════════════════════════════════════════════
             // SECTION 4 — ABOUT
             // ══════════════════════════════════════════════════════
-            SectionHeader(
-                title = "About",
-                subtitle = "Application information"
-            )
+            SectionHeader(title = "About")
 
             SettingsCard {
                 SettingsRowValue(
@@ -333,18 +315,13 @@ fun NotesSettingsScreen(
 // ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun SectionHeader(title: String, subtitle: String) {
+private fun SectionHeader(title: String) {
     Column(modifier = Modifier.padding(top = 28.dp, bottom = 10.dp)) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

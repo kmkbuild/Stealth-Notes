@@ -98,17 +98,10 @@ fun VaultSettingsScreen(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Manage your vault security and privacy settings",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
             // ══════════════════════════════════════════════════════
             // SECTION 1 — SECURITY
             // ══════════════════════════════════════════════════════
-            SectionHeader("Security", "Vault access and recovery")
+            SectionHeader("Security")
 
             // Status Overview Card
             Card(
@@ -130,7 +123,6 @@ fun VaultSettingsScreen(
                 SettingsRowArrow(
                     icon = Icons.Outlined.Password,
                     title = if (uiState.isVaultSetup) "Change Password" else "Set Password",
-                    subtitle = if (uiState.isVaultSetup) "Update your vault PIN" else "Create your vault PIN",
                     onClick = {
                         if (uiState.isVaultSetup) {
                             onChangePassword()
@@ -143,7 +135,6 @@ fun VaultSettingsScreen(
                 SettingsRowArrow(
                     icon = Icons.Outlined.HealthAndSafety,
                     title = "Recovery Methods",
-                    subtitle = "Manage offline PIN recovery",
                     onClick = {
                         if (uiState.isVaultSetup) {
                             onEditRecovery()
@@ -156,7 +147,6 @@ fun VaultSettingsScreen(
                 SettingsRowValue(
                     icon = Icons.Outlined.LockClock,
                     title = "Auto-Lock Vault",
-                    subtitle = "When to lock after inactivity",
                     value = PasswordUtils.getAutoLockLabel(uiState.autoLockTimeout),
                     onClick = { showAutoLockDialog = true }
                 )
@@ -165,7 +155,7 @@ fun VaultSettingsScreen(
             // ══════════════════════════════════════════════════════
             // SECTION 2 — APP LOCK AUTHENTICATION
             // ══════════════════════════════════════════════════════
-            SectionHeader("Protected Apps Authentication", "For locked applications outside the vault")
+            SectionHeader("Protected Apps Authentication")
 
             SettingsCard {
                 SettingsRowToggle(
@@ -191,7 +181,7 @@ fun VaultSettingsScreen(
             // ══════════════════════════════════════════════════════
             // SECTION 4 — DANGER ZONE
             // ══════════════════════════════════════════════════════
-            SectionHeader("Danger Zone", "Irreversible actions", DangerRed)
+            SectionHeader("Danger Zone", color = DangerRed)
 
             SettingsCard {
                 SettingsRowArrow(
@@ -381,10 +371,9 @@ private fun StatusRow(label: String, value: String, isOk: Boolean) {
 }
 
 @Composable
-private fun SectionHeader(title: String, subtitle: String, color: Color = MaterialTheme.colorScheme.primary) {
+private fun SectionHeader(title: String, color: Color = MaterialTheme.colorScheme.primary) {
     Column(modifier = Modifier.padding(top = 28.dp, bottom = 10.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = color)
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -428,7 +417,7 @@ private fun SettingsRowArrow(
 private fun SettingsRowValue(
     icon: ImageVector,
     title: String,
-    subtitle: String,
+    subtitle: String? = null,
     value: String,
     onClick: () -> Unit
 ) {
@@ -440,7 +429,7 @@ private fun SettingsRowValue(
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(modifier = Modifier.width(8.dp))
         Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
@@ -453,7 +442,7 @@ private fun SettingsRowValue(
 private fun SettingsRowToggle(
     icon: ImageVector,
     title: String,
-    subtitle: String,
+    subtitle: String? = null,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
@@ -465,7 +454,7 @@ private fun SettingsRowToggle(
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(
             checked = checked,
