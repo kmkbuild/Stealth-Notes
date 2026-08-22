@@ -22,12 +22,12 @@ class AppPreferences(private val context: Context) {
     private val SHOW_CREATED = booleanPreferencesKey("SHOW_CREATED")
     private val SHOW_MODIFIED = booleanPreferencesKey("SHOW_MODIFIED")
 
-    val themeFlow:        Flow<Int>     = context.appDataStore.data.map { it[THEME]         ?: 0 }
+    val themeFlow:        Flow<Int>     = context.appDataStore.data.map { it[THEME]         ?: 1 } // Default to Light (1)
     val textSizeFlow:     Flow<Int>     = context.appDataStore.data.map { it[TEXT_SIZE]     ?: 1 }
     val sortOrderFlow:    Flow<Int>     = context.appDataStore.data.map { it[SORT_ORDER]    ?: 0 }
     val previewLenFlow:   Flow<Int>     = context.appDataStore.data.map { it[PREVIEW_LEN]  ?: 1 }
     val showCreatedFlow:  Flow<Boolean> = context.appDataStore.data.map { it[SHOW_CREATED]  ?: false }
-    val showModifiedFlow: Flow<Boolean> = context.appDataStore.data.map { it[SHOW_MODIFIED] ?: true }
+    val showModifiedFlow: Flow<Boolean> = context.appDataStore.data.map { it[SHOW_MODIFIED] ?: false } // Default to false
 
     suspend fun setTheme(theme: Int)         { context.appDataStore.edit { it[THEME]        = theme } }
     suspend fun setTextSize(size: Int)       { context.appDataStore.edit { it[TEXT_SIZE]    = size  } }
