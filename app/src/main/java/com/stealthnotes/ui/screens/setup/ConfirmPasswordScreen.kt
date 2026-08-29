@@ -37,7 +37,7 @@ import androidx.compose.animation.togetherWith
 @Composable
 fun ConfirmPasswordScreen(
     pinToConfirm: String,
-    isChangeMode: Boolean = false,
+    @Suppress("UNUSED_PARAMETER") isChangeMode: Boolean = false,
     onConfirmed: (String) -> Unit
 ) {
     var enteredPin by remember { mutableStateOf("") }

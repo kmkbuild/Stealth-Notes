@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 fun AppLockPinGateScreen(
     packageName: String,
     isWatchdog: Boolean,
-    onBack: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") onBack: () -> Unit,
     onForgotPin: () -> Unit
 ) {
     val scope = rememberCoroutineScope()

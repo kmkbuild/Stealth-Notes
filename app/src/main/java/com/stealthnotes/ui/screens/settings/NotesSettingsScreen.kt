@@ -510,7 +510,6 @@ private fun SubPageScaffold(
 
 @Composable
 private fun PrivacyPolicyContent() {
-    val textColor = MaterialTheme.colorScheme.onBackground
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
 
     LegalTitle("Privacy Policy")

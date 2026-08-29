@@ -49,7 +49,7 @@ fun PhotoViewerScreen(
             )
         },
         containerColor = Color.Black
-    ) { padding ->
+    ) { _ ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
