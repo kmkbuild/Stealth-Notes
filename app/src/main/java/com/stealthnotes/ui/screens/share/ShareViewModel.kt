@@ -51,6 +51,10 @@ class ShareViewModel : ViewModel() {
 
 class ShareViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(ShareViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return ShareViewModel() as T
     }
 }

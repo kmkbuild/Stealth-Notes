@@ -83,6 +83,10 @@ class VaultViewModel(
 
 class VaultViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(VaultViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return VaultViewModel(
             StealthNotesApp.vaultRepository,
             StealthNotesApp.noteRepository
