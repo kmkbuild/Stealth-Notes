@@ -29,13 +29,12 @@ fun NotesHomeScreen(
     viewModel: NotesViewModel = viewModel(factory = NotesViewModelFactory()),
     onNewNote: () -> Unit,
     onEditNote: (Long) -> Unit,
-    onSetupPassword: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") onSetupPassword: () -> Unit,
     onOpenSettings: () -> Unit,
     onAppReady: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    var expandedMenu by remember { mutableStateOf(false) }
     var pinInput by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf<String?>(null) }
     var noteToDelete by remember { mutableStateOf<Long?>(null) }

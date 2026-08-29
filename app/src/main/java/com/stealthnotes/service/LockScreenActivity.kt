@@ -21,8 +21,6 @@ class LockScreenActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        val blockedPackage = intent.getStringExtra("blocked_package") ?: "Application"
-        
         setContent {
             StealthNotesTheme {
                 Box(

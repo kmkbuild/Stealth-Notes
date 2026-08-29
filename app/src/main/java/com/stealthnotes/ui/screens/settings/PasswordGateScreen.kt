@@ -24,11 +24,10 @@ import com.stealthnotes.ui.screens.setup.SetupViewModelFactory
 @Composable
 fun PasswordGateScreen(
     destination: String,
-    viewModel: SetupViewModel = viewModel(factory = SetupViewModelFactory()),
+    @Suppress("UNUSED_PARAMETER") viewModel: SetupViewModel = viewModel(factory = SetupViewModelFactory()),
     onUnlock: (String) -> Unit,
     onBack: () -> Unit
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var pinInput by remember { mutableStateOf("") }
     
     Scaffold(

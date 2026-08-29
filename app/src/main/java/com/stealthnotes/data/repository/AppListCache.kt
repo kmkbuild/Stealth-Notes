@@ -32,7 +32,7 @@ object AppListCache {
         "com.stealthnotes"
     )
 
-    private fun getAppCategory(appInfo: ApplicationInfo, pm: PackageManager, appName: String, packageName: String): String {
+    private fun getAppCategory(appInfo: ApplicationInfo, @Suppress("UNUSED_PARAMETER") pm: PackageManager, appName: String, packageName: String): String {
         val lowerName = appName.lowercase()
         val lowerPkg = packageName.lowercase()
 

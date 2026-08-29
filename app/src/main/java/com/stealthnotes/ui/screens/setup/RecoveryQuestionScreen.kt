@@ -171,7 +171,7 @@ fun QuestionSelectionRow(
     availableIndices: List<Int>,
     onQuestionSelected: (Int) -> Unit,
     onAnswerChanged: (String) -> Unit,
-    focusManager: androidx.compose.ui.focus.FocusManager
+    @Suppress("UNUSED_PARAMETER") focusManager: androidx.compose.ui.focus.FocusManager
 ) {
     var expanded by remember { mutableStateOf(false) }
 

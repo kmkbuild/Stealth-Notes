@@ -286,7 +286,6 @@ fun StealthNotesNavGraph(
 
         // ── Vault Settings ────────────────────────────────────────────────
         composable(route = Screen.VaultSettings.route) {
-            val context = androidx.compose.ui.platform.LocalContext.current
             VaultSettingsScreen(
                 onBack = { navController.popBackStack() },
                 onChangePassword = { navController.navigate(Screen.PasswordGate.createRoute("change_password")) },
