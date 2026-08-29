@@ -33,6 +33,10 @@ data class NotesUiState(
     val showModifiedDate: Boolean = true
 )
 
+private data class SearchState(val query: String, val isActive: Boolean, val isLocked: Boolean)
+private data class SecurityState(val isVaultSetup: Boolean, val isNotesLockEnabled: Boolean, val isBiometricEnabled: Boolean)
+private data class AppPrefsState(val sortOrder: Int, val previewLength: Int, val showCreationDate: Boolean, val showModifiedDate: Boolean)
+
 class NotesViewModel(
     private val noteRepository: NoteRepository,
     private val securityPreferences: SecurityPreferences,
@@ -46,14 +50,14 @@ class NotesViewModel(
     val uiState: StateFlow<NotesUiState> = combine(
         noteRepository.regularNotes,
         combine(_searchQuery, _isSearchActive, _isLocked) { query, isSearchActive, isLocked -> 
-            Triple(query, isSearchActive, isLocked)
+            SearchState(query, isSearchActive, isLocked)
         },
         combine(
             securityPreferences.isVaultSetupFlow,
             securityPreferences.isNotesLockEnabledFlow,
             securityPreferences.isBiometricEnabledFlow
         ) { isVaultSetup, isNotesLockEnabled, isBiometricEnabled ->
-            Triple(isVaultSetup, isNotesLockEnabled, isBiometricEnabled)
+            SecurityState(isVaultSetup, isNotesLockEnabled, isBiometricEnabled)
         },
         combine(
             appPreferences.sortOrderFlow,
@@ -61,21 +65,21 @@ class NotesViewModel(
             appPreferences.showCreatedFlow,
             appPreferences.showModifiedFlow
         ) { sort, preview, showCreated, showModified ->
-            listOf(sort, preview, showCreated, showModified)
+            AppPrefsState(sort, preview, showCreated, showModified)
         }
     ) { notes, searchState, securityState, appPrefs ->
-        val query = searchState.first
-        val isSearchActive = searchState.second
-        val isLocked = searchState.third
+        val query = searchState.query
+        val isSearchActive = searchState.isActive
+        val isLocked = searchState.isLocked
         
-        val isVaultSetup = securityState.first
-        val isNotesLockEnabled = securityState.second
-        val isBiometricEnabled = securityState.third
+        val isVaultSetup = securityState.isVaultSetup
+        val isNotesLockEnabled = securityState.isNotesLockEnabled
+        val isBiometricEnabled = securityState.isBiometricEnabled
         
-        val sortOrder = appPrefs[0] as Int
-        val previewLength = appPrefs[1] as Int
-        val showCreationDate = appPrefs[2] as Boolean
-        val showModifiedDate = appPrefs[3] as Boolean
+        val sortOrder = appPrefs.sortOrder
+        val previewLength = appPrefs.previewLength
+        val showCreationDate = appPrefs.showCreationDate
+        val showModifiedDate = appPrefs.showModifiedDate
 
         val filteredNotes = if (query.isEmpty()) {
             notes
