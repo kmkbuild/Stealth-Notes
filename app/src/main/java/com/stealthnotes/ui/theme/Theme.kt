@@ -13,12 +13,10 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
-// ─────────────────────────────────────────────────────────────────────────────
 // LIGHT COLOR SCHEME
 // Primary   = Deep trustworthy blue  (#1D4ED8)
 // Secondary = Calm teal              (#0F766E)
 // Tertiary  = Warm amber             (#B45309)
-// ─────────────────────────────────────────────────────────────────────────────
 private val LightColorScheme = lightColorScheme(
     primary                = LightPrimary,
     onPrimary              = LightOnPrimary,
@@ -52,12 +50,10 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant         = LightOutlineVariant
 )
 
-// ─────────────────────────────────────────────────────────────────────────────
 // DARK COLOR SCHEME
 // Primary   = Calm sky-blue          (#60A5FA)
 // Secondary = Teal-400               (#2DD4BF)
 // Tertiary  = Amber-400              (#FBBF24)
-// ─────────────────────────────────────────────────────────────────────────────
 private val DarkColorScheme = darkColorScheme(
     primary                = DarkPrimary,
     onPrimary              = DarkOnPrimary,

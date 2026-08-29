@@ -75,7 +75,7 @@ fun HiddenGalleryScreen(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
 
-    // ── All existing launchers unchanged ─────────────────────────
+    //  All existing launchers unchanged 
     val deleteLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartIntentSenderForResult()
     ) { _ -> }
@@ -113,7 +113,7 @@ fun HiddenGalleryScreen(
     val textPrimary = MaterialTheme.colorScheme.onBackground
     val textSecondary = MaterialTheme.colorScheme.onSurfaceVariant
 
-    // ── Tab label displayed in top bar ───────────────────────────
+    //  Tab label displayed in top bar 
     val totalCount = if (isPhotosSelected) photos.size else videos.size
 
     Scaffold(
@@ -214,7 +214,7 @@ fun HiddenGalleryScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            // ── Search bar ─────────────────────────────────────────
+            //  Search bar 
             item(span = { GridItemSpan(2) }) {
                 OutlinedTextField(
                     value = searchQuery,
@@ -240,7 +240,7 @@ fun HiddenGalleryScreen(
                 )
             }
 
-            // ── Photos / Videos tab toggle ─────────────────────────
+            //  Photos / Videos tab toggle 
             item(span = { GridItemSpan(2) }) {
                 Row(
                     modifier = Modifier
@@ -275,7 +275,7 @@ fun HiddenGalleryScreen(
                 }
             }
 
-            // ── Empty state (spans full width) ────────────────────
+            //  Empty state (spans full width) 
             if (currentItems.isEmpty()) {
                 item(span = { GridItemSpan(2) }) {
                     GalleryEmptyState(
@@ -293,7 +293,7 @@ fun HiddenGalleryScreen(
                     )
                 }
             } else {
-                // ── Media grid items ───────────────────────────────
+                //  Media grid items 
                 items(currentItems, key = { it.id }) { media ->
                     val isSelected = selectedIds.contains(media.id)
                     GalleryThumbnail(
@@ -316,7 +316,7 @@ fun HiddenGalleryScreen(
         }
     }
 
-    // ── Delete confirmation dialog — logic unchanged ───────────────
+    //  Delete confirmation dialog — logic unchanged 
     if (showConfirmDelete) {
         AlertDialog(
             onDismissRequest = { showConfirmDelete = false },
@@ -360,7 +360,7 @@ fun HiddenGalleryScreen(
     }
 }
 
-// ── Tab toggle composable ──────────────────────────────────────────
+//  Tab toggle composable 
 @Composable
 private fun GalleryTab(
     label: String,
@@ -420,7 +420,7 @@ private fun GalleryTab(
     }
 }
 
-// ── Thumbnail composable ───────────────────────────────────────────
+//  Thumbnail composable 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GalleryThumbnail(
@@ -522,7 +522,7 @@ private fun GalleryThumbnail(
     }
 }
 
-// ── Empty state composable ─────────────────────────────────────────
+//  Empty state composable 
 @Composable
 private fun GalleryEmptyState(
     isPhotos: Boolean,

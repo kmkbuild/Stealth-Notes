@@ -158,14 +158,14 @@ fun VaultScreen(
     ) { padding ->
         
         if (currentView == VaultView.Dashboard) {
-            // ── Premium Dashboard ─────────────────────────────────
+            //  Premium Dashboard 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
                     .verticalScroll(rememberScrollState())
             ) {
-                // ── Header ──────────────────────────────────────────
+                //  Header 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -215,7 +215,7 @@ fun VaultScreen(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // ── Stats strip ──────────────────────────────
+                        //  Stats strip 
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -270,7 +270,7 @@ fun VaultScreen(
                     }
                 }
 
-                // ── Section title ───────────────────────────────────
+                //  Section title 
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     "Vault Modules",
@@ -281,7 +281,7 @@ fun VaultScreen(
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
                 )
 
-                // ── Module cards (full-width, stacked) ──────────────
+                //  Module cards (full-width, stacked) 
                 Column(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
