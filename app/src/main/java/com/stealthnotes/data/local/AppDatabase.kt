@@ -32,7 +32,9 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "stealth_notes_database"
                 )
-                .fallbackToDestructiveMigration()
+                // Allow destructive migrations from legacy versions (1, 2)
+                // but enforce strict Migration objects for any future schema changes (v4+).
+                .fallbackToDestructiveMigrationFrom(1, 2)
                 .build()
                 INSTANCE = instance
                 instance
