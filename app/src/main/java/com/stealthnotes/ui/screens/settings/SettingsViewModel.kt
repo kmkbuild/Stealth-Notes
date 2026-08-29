@@ -104,6 +104,10 @@ class SettingsViewModel(
 
 class SettingsViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(SettingsViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return SettingsViewModel(
             StealthNotesApp.securityPreferences,
             StealthNotesApp.vaultRepository

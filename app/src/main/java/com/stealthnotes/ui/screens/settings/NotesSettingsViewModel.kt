@@ -52,6 +52,10 @@ class NotesSettingsViewModel(
 
 class NotesSettingsViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(NotesSettingsViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return NotesSettingsViewModel(StealthNotesApp.appPreferences) as T
     }
 }

@@ -25,6 +25,10 @@ class HiddenGalleryViewModel : ViewModel() {
 
 class HiddenGalleryViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(HiddenGalleryViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return HiddenGalleryViewModel() as T
     }
 }

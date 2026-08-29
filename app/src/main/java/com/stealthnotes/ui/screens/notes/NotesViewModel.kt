@@ -180,6 +180,10 @@ class NotesViewModel(
 
 class NotesViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (!modelClass.isAssignableFrom(NotesViewModel::class.java)) {
+            throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+        }
+        @Suppress("UNCHECKED_CAST")
         return NotesViewModel(
             StealthNotesApp.noteRepository,
             StealthNotesApp.securityPreferences,
