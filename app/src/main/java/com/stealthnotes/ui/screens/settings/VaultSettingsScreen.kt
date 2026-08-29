@@ -34,7 +34,7 @@ import android.widget.Toast
 
 private val DangerRed = Color(0xFFDC2626) // Using standard error red for danger
 
-// ── Sub-page definitions ───────────────────────────────────────────────────
+//  Sub-page definitions 
 
 @Composable
 fun VaultSettingsScreen(
@@ -64,7 +64,7 @@ fun VaultSettingsScreen(
             .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
     ) {
-        // ── Top Bar ──────────────────────────────────────────────────────
+        //  Top Bar 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -83,7 +83,7 @@ fun VaultSettingsScreen(
 
         Divider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 0.5.dp)
 
-        // ── Scrollable content ───────────────────────────────────────────
+        //  Scrollable content 
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -98,9 +98,7 @@ fun VaultSettingsScreen(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            // ══════════════════════════════════════════════════════
             // SECTION 1 — SECURITY
-            // ══════════════════════════════════════════════════════
             SectionHeader("Security")
 
             // Status Overview Card
@@ -152,9 +150,7 @@ fun VaultSettingsScreen(
                 )
             }
 
-            // ══════════════════════════════════════════════════════
             // SECTION 2 — APP LOCK AUTHENTICATION
-            // ══════════════════════════════════════════════════════
             SectionHeader("Protected Apps Authentication")
 
             SettingsCard {
@@ -178,9 +174,7 @@ fun VaultSettingsScreen(
                 )
             }
 
-            // ══════════════════════════════════════════════════════
             // SECTION 4 — DANGER ZONE
-            // ══════════════════════════════════════════════════════
             SectionHeader("Danger Zone", color = DangerRed)
 
             SettingsCard {
@@ -198,7 +192,7 @@ fun VaultSettingsScreen(
         }
     }
 
-    // ── Dialogs ────────────────────────────────────────────────────────
+    //  Dialogs 
     
     if (showAutoLockDialog) {
         val options = listOf(0L, 30_000L, 60_000L, 300_000L, 600_000L, 1_800_000L)
@@ -234,7 +228,7 @@ fun VaultSettingsScreen(
         )
     }
 
-    // ── Secure Deletion Flow ──────────────────────────────────────────
+    //  Secure Deletion Flow 
     if (showDeleteWarning) {
         AlertDialog(
             onDismissRequest = { showDeleteWarning = false },
@@ -352,11 +346,8 @@ fun VaultSettingsScreen(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 
-// ─────────────────────────────────────────────────────────────────────────────
 // REUSABLE COMPONENTS
-// ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
 private fun StatusRow(label: String, value: String, isOk: Boolean) {

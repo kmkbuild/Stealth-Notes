@@ -29,7 +29,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// ─── Sub-page state ────────────────────────────────────────────────────────
+//  Sub-page state 
 private enum class SettingsSubPage { None, Privacy, Terms, Support }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,13 +43,13 @@ fun NotesSettingsScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    // ── Secret trigger (kept exactly as before) ──────────────────
+    //  Secret trigger (kept exactly as before) 
     var tapCount by remember { mutableStateOf(0) }
 
-    // ── Sub-page navigation (in-screen, no new routes) ────────────
+    //  Sub-page navigation (in-screen, no new routes) 
     var subPage by remember { mutableStateOf(SettingsSubPage.None) }
 
-    // ── Dialog visibility ─────────────────────────────────────────
+    //  Dialog visibility 
     var showThemeDialog      by remember { mutableStateOf(false) }
     var showTextSizeDialog   by remember { mutableStateOf(false) }
     var showSortDialog       by remember { mutableStateOf(false) }
@@ -60,7 +60,7 @@ fun NotesSettingsScreen(
         androidx.activity.compose.BackHandler { subPage = SettingsSubPage.None }
     }
 
-    // ── Sub-pages ────────────────────────────────────────────────
+    //  Sub-pages 
     if (subPage != SettingsSubPage.None) {
         SubPageScaffold(
             title = when (subPage) {
@@ -81,7 +81,7 @@ fun NotesSettingsScreen(
         return
     }
 
-    // ── Main settings screen ─────────────────────────────────────
+    //  Main settings screen 
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -137,9 +137,7 @@ fun NotesSettingsScreen(
                 }
             )
 
-            // ══════════════════════════════════════════════════════
             // SECTION 1 — PREFERENCES
-            // ══════════════════════════════════════════════════════
             SectionHeader(title = "Preferences")
 
             SettingsCard {
@@ -181,9 +179,7 @@ fun NotesSettingsScreen(
                 )
             }
 
-            // ══════════════════════════════════════════════════════
             // SECTION 2 — APPEARANCE
-            // ══════════════════════════════════════════════════════
             SectionHeader(title = "Appearance")
 
             SettingsCard {
@@ -219,9 +215,7 @@ fun NotesSettingsScreen(
                 )
             }
 
-            // ══════════════════════════════════════════════════════
             // SECTION 3 — PRIVACY & LEGAL
-            // ══════════════════════════════════════════════════════
             SectionHeader(title = "Privacy & Legal")
 
             SettingsCard {
@@ -238,9 +232,7 @@ fun NotesSettingsScreen(
                 )
             }
 
-            // ══════════════════════════════════════════════════════
             // SECTION 4 — ABOUT
-            // ══════════════════════════════════════════════════════
             SectionHeader(title = "About")
 
             SettingsCard {
@@ -275,7 +267,7 @@ fun NotesSettingsScreen(
         }
     }
 
-    // ── Dialogs ───────────────────────────────────────────────────
+    //  Dialogs 
     if (showThemeDialog) {
         SimpleOptionDialog(
             title = "App Theme",
@@ -310,9 +302,7 @@ fun NotesSettingsScreen(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // REUSABLE COMPONENTS
-// ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
 private fun SectionHeader(title: String) {
@@ -468,9 +458,7 @@ private fun SimpleOptionDialog(
     )
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // SUB-PAGE SCAFFOLD
-// ─────────────────────────────────────────────────────────────────────────────
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -504,9 +492,7 @@ private fun SubPageScaffold(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // SUB-PAGE CONTENT
-// ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
 private fun PrivacyPolicyContent() {
@@ -585,7 +571,7 @@ private fun SupportContent() {
     Spacer(modifier = Modifier.height(32.dp))
 }
 
-// ── Sub-page helpers ──────────────────────────────────────────────
+//  Sub-page helpers 
 @Composable
 private fun LegalTitle(text: String) {
     Text(text, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)

@@ -2,9 +2,7 @@ package com.stealthnotes.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ─────────────────────────────────────────────────────────────────────────────
 // LIGHT THEME PALETTE — warm neutral, privacy-focused
-// ─────────────────────────────────────────────────────────────────────────────
 
 // Backgrounds — very slightly warm white so pure-white cards pop off it
 val LightBackground     = Color(0xFFF5F5F7)  // iOS-like cool off-white
@@ -44,9 +42,7 @@ val LightError          = Color(0xFFDC2626)  // Clear red, not neon
 val LightOnError        = Color(0xFFFFFFFF)
 val LightErrorContainer = Color(0xFFFEE2E2)
 
-// ─────────────────────────────────────────────────────────────────────────────
 // DARK THEME PALETTE — true deep dark, calm & professional
-// ─────────────────────────────────────────────────────────────────────────────
 
 val DarkBackground      = Color(0xFF0D0D0F)  // True dark, slightly cool
 val DarkSurface         = Color(0xFF18181B)  // Card surface — just above background
@@ -79,9 +75,7 @@ val DarkError             = Color(0xFFF87171)  // Red-400 — visible without ne
 val DarkOnError           = Color(0xFF7F1D1D)
 val DarkErrorContainer    = Color(0xFF7F1D1D)
 
-// ─────────────────────────────────────────────────────────────────────────────
 // LEGACY NAMES — kept so nothing else breaks
-// ─────────────────────────────────────────────────────────────────────────────
 val Background     = LightBackground
 val Surface        = LightSurface
 val SurfaceVariant = LightSurfaceVariant

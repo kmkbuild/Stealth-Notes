@@ -27,7 +27,7 @@ val Inter = FontFamily.SansSerif
  * labelSmall      — Timestamps / Captions / Badges
  */
 val Typography = Typography(
-    // ── Display ────────────────────────────────────────────────────
+    //  Display 
     displayLarge = TextStyle(
         fontFamily = Inter,
         fontWeight = FontWeight.Bold,
@@ -43,7 +43,7 @@ val Typography = Typography(
         letterSpacing = (-0.25).sp
     ),
 
-    // ── Headlines ──────────────────────────────────────────────────
+    //  Headlines 
     // headlineLarge → Screen hero title ("Private Vault", "Hidden Gallery")
     headlineLarge = TextStyle(
         fontFamily = Inter,
@@ -69,7 +69,7 @@ val Typography = Typography(
         letterSpacing = (-0.1).sp
     ),
 
-    // ── Titles ─────────────────────────────────────────────────────
+    //  Titles 
     // titleLarge → Dialog title, large card heading
     titleLarge = TextStyle(
         fontFamily = Inter,
@@ -95,7 +95,7 @@ val Typography = Typography(
         letterSpacing = 0.1.sp
     ),
 
-    // ── Body ───────────────────────────────────────────────────────
+    //  Body 
     // bodyLarge → Note editor primary text, reading text
     bodyLarge = TextStyle(
         fontFamily = Inter,
@@ -121,7 +121,7 @@ val Typography = Typography(
         letterSpacing = 0.1.sp
     ),
 
-    // ── Labels ─────────────────────────────────────────────────────
+    //  Labels 
     // labelLarge → Buttons, tab labels
     labelLarge = TextStyle(
         fontFamily = Inter,

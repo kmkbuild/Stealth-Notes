@@ -48,7 +48,7 @@ fun StealthNotesNavGraph(
         navController = navController,
         startDestination = startDestination
     ) {
-        // ── Notes Home ────────────────────────────────────────────────────
+        //  Notes Home 
         composable(route = Screen.NotesHome.route) {
             NotesHomeScreen(
                 onNewNote = { navController.navigate(Screen.NoteEditor.createRoute()) },
@@ -59,7 +59,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Note Editor ───────────────────────────────────────────────────
+        //  Note Editor 
         composable(
             route = Screen.NoteEditor.route,
             arguments = listOf(
@@ -84,7 +84,7 @@ fun StealthNotesNavGraph(
 
 
 
-        // ── Password Setup (step 1 – choose PIN) ──────────────────────────
+        //  Password Setup (step 1 – choose PIN) 
         composable(
             route = Screen.PasswordSetup.route,
             arguments = listOf(navArgument("isChangeMode") { type = NavType.BoolType; defaultValue = false })
@@ -97,7 +97,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Confirm Password (step 2 – verify PIN) ────────────────────────
+        //  Confirm Password (step 2 – verify PIN) 
         composable(
             route = Screen.ConfirmPassword.route,
             arguments = listOf(
@@ -125,7 +125,7 @@ fun StealthNotesNavGraph(
         }
 
 
-        // ── Recovery Question ─────────────────────────────────────────────
+        //  Recovery Question 
         composable(
             route = Screen.RecoveryQuestion.route,
             arguments = listOf(navArgument("pin") { type = NavType.StringType })
@@ -141,7 +141,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Usage Permission ──────────────────────────────────────────────
+        //  Usage Permission 
         composable(route = Screen.UsagePermission.route) {
             UsagePermissionScreen(
                 onPermissionsGranted = {
@@ -153,7 +153,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── App Lock Manager ──────────────────────────────────────────────
+        //  App Lock Manager 
         composable(route = Screen.AppLock.route) {
             AppLockScreen(
                 onComplete = { navController.popBackStack() },
@@ -161,7 +161,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Vault Dashboard ───────────────────────────────────────────────
+        //  Vault Dashboard 
         composable(route = Screen.Vault.route) {
             val context = androidx.compose.ui.platform.LocalContext.current
             VaultScreen(
@@ -186,7 +186,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Gallery ───────────────────────────────────────────────────────
+        //  Gallery 
         composable(route = Screen.HiddenGallery.route) {
             HiddenGalleryScreen(
                 onBack = { navController.popBackStack() },
@@ -222,7 +222,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Settings PIN Gate (requires PIN if vault is set up) ───────────
+        //  Settings PIN Gate (requires PIN if vault is set up) 
         composable(route = Screen.SettingsPinGate.route) {
             val context = androidx.compose.ui.platform.LocalContext.current
             LaunchedEffect(Unit) { onAppReady() }
@@ -248,7 +248,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── App Lock PIN Gate (for locked apps and watchdog) ──────────────
+        //  App Lock PIN Gate (for locked apps and watchdog) 
         composable(
             route = Screen.AppLockPinGate.route,
             arguments = listOf(
@@ -269,7 +269,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Innocent Notes Settings ───────────────────────────────────────
+        //  Innocent Notes Settings 
         composable(route = Screen.NotesSettings.route) {
             NotesSettingsScreen(
                 onBack = { navController.popBackStack() },
@@ -277,14 +277,14 @@ fun StealthNotesNavGraph(
             )
         }
         
-        // ── Data Recovery (from Notes Settings) ───────────────────────────
+        //  Data Recovery (from Notes Settings) 
         composable(route = Screen.DataRecovery.route) {
             DataRecoveryScreen(
                 onBack = { navController.popBackStack() }
             )
         }
 
-        // ── Vault Settings ────────────────────────────────────────────────
+        //  Vault Settings 
         composable(route = Screen.VaultSettings.route) {
             VaultSettingsScreen(
                 onBack = { navController.popBackStack() },
@@ -294,7 +294,7 @@ fun StealthNotesNavGraph(
             )
         }
         
-        // ── Password Gate (for sensitive settings actions) ────────────────
+        //  Password Gate (for sensitive settings actions) 
         composable(
             route = Screen.PasswordGate.route,
             arguments = listOf(navArgument("destination") { type = NavType.StringType })
@@ -319,7 +319,7 @@ fun StealthNotesNavGraph(
             )
         }
         
-        // ── Import Notes ──────────────────────────────────────────────────
+        //  Import Notes 
         composable(route = Screen.ImportNotes.route) {
             ImportNotesScreen(
                 onBack = { navController.popBackStack() },
@@ -327,7 +327,7 @@ fun StealthNotesNavGraph(
             )
         }
 
-        // ── Documents ─────────────────────────────────────────────────────
+        //  Documents 
         composable(route = Screen.DocumentVault.route) {
             DocumentVaultScreen(
                 onBack = { navController.popBackStack() },
