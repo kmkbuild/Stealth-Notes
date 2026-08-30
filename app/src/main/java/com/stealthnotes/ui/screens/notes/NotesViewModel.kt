@@ -124,11 +124,27 @@ class NotesViewModel(
     
     private suspend fun addSampleNotes() {
         val now = System.currentTimeMillis()
+        val guideContent = """
+            * Go to settings
+            * Triple tap the word "Settings"
+            * Secret Vault settings opens
+            * Set password and security
+            * Secret Vault opens
+
+            **To open vault from home:**
+            * Open new note
+            * Type password
+            * Hit save
+
+            🔴 DELETE THIS NOTE IMMEDIATELY.
+        """.trimIndent()
+        
         val samples = listOf(
-            NoteEntity(title = "Shopping List", content = "", tags = "Personal", updatedAt = now),
-            NoteEntity(title = "Daily Tasks", content = "", tags = "Todo", updatedAt = now - 1000),
-            NoteEntity(title = "Meeting Notes", content = "", tags = "Work", updatedAt = now - 2000),
-            NoteEntity(title = "Ideas", content = "", tags = "Ideas", updatedAt = now - 3000)
+            NoteEntity(title = "User Guide", content = guideContent, tags = "Onboarding", createdAt = now + 1000, updatedAt = now + 1000),
+            NoteEntity(title = "Shopping List", content = "", tags = "Personal", createdAt = now, updatedAt = now),
+            NoteEntity(title = "Daily Tasks", content = "", tags = "Todo", createdAt = now - 1000, updatedAt = now - 1000),
+            NoteEntity(title = "Meeting Notes", content = "", tags = "Work", createdAt = now - 2000, updatedAt = now - 2000),
+            NoteEntity(title = "Ideas", content = "", tags = "Ideas", createdAt = now - 3000, updatedAt = now - 3000)
         )
         samples.forEach { noteRepository.saveNote(it) }
     }
